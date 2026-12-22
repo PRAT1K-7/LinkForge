@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LinkForge — Custom Link Modifier</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+</head>
+<body>
+  <div class="bg-glow"></div>
+
+  <main class="container">
+    <header class="header">
+      <div class="logo">
+        <span class="logo-icon">🔗</span>
+        <span class="logo-text">LinkForge</span>
+      </div>
+      <p class="subtitle">Enter any link and customize it however you want.</p>
+    </header>
+
+    <section class="card main-card">
+      <form id="link-form" novalidate>
+        <div class="form-group">
+          <label for="original-url">Destination URL</label>
+          <div class="input-wrapper">
+            <input
+              type="url"
+              id="original-url"
+              placeholder="https://example.com/very-long-url-you-want-to-change"
+              required
+              autocomplete="off"
+            />
+            <button type="button" id="clear-url-btn" class="icon-btn" title="Clear URL" hidden>
+              ✕
+            </button>
+          </div>
+          <span class="error-msg" id="url-error"></span>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group domain-group">
+            <label for="domain-select">Domain</label>
+            <select id="domain-select">
+              <option value="lnk.fg">lnk.fg</option>
+              <option value="go.link">go.link</option>
+              <option value="short.io">short.io</option>
+              <option value="custom">Custom...</option>
+            </select>
+            <input
+              type="text"
+              id="custom-domain-input"
+              placeholder="yourdomain.com"
+              hidden
+              autocomplete="off"
+            />
+          </div>
+
+          <div class="form-group alias-group">
+            <div class="label-row">
+              <label for="custom-alias">Custom Alias</label>
+              <button type="button" id="random-alias-btn" class="text-btn">
+                🎲 Randomize
+              </button>
+            </div>
+            <div class="alias-input-wrapper">
+              <span class="slash-prefix">/</span>
+              <input
+                type="text"
+                id="custom-alias"
+                placeholder="my-custom-link"
+                autocomplete="off"
+              />
+            </div>
+            <span class="hint">Letters, numbers, hyphens, and underscores only.</span>
+          </div>
+        </div>
+
+        <div class="live-preview">
+          <span class="preview-label">Live Preview</span>
+          <div class="preview-url" id="live-preview-url">
+            <span class="preview-domain">https://lnk.fg</span>/<span class="preview-alias">my-custom-link</span>
+          </div>
+        </div>
+
+        <button type="submit" class="primary-btn" id="create-btn">
+          Create Custom Link
+        </button>
+      </form>
+    </section>
+
+    <section class="card result-card" id="result-card" hidden>
+      <div class="result-header">
+        <span class="badge">Ready</span>
+        <span class="result-original" id="result-original"></span>
+      </div>
+      <div class="result-box">
+        <a href="#" id="result-link" target="_blank" rel="noopener noreferrer"></a>
+        <button type="button" id="copy-btn" class="copy-btn">
+          Copy
+        </button>
+      </div>
+    </section>
+
+    <section class="history-section" id="history-section" hidden>
+      <div class="history-header">
+        <h2>Recent Links</h2>
+        <button type="button" id="clear-history-btn" class="text-btn danger">
+          Clear All
+        </button>
+      </div>
+      <ul class="history-list" id="history-list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

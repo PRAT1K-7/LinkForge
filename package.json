@@ -1,0 +1,12 @@
+{
+  "name": "linkforge",
+  "version": "1.0.0",
+  "description": "Custom URL shortener and link modifier",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  }
+}
