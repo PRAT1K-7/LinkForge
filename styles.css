@@ -388,3 +388,26 @@ select:focus {
   gap: 8px;
   flex-shrink: 0;
 }
+
+.header-actions {
+  display: flex;
+  gap: 12px;
+}
+
+.click-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.click-tag {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  color: var(--text);
+}

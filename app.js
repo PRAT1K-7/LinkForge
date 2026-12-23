@@ -4,8 +4,6 @@ const form = document.getElementById('link-form');
 const originalUrlInput = document.getElementById('original-url');
 const clearUrlBtn = document.getElementById('clear-url-btn');
 const urlError = document.getElementById('url-error');
-const domainSelect = document.getElementById('domain-select');
-const customDomainInput = document.getElementById('custom-domain-input');
 const customAliasInput = document.getElementById('custom-alias');
 const randomAliasBtn = document.getElementById('random-alias-btn');
 const livePreviewUrl = document.getElementById('live-preview-url');
@@ -18,6 +16,10 @@ const copyBtn = document.getElementById('copy-btn');
 const historySection = document.getElementById('history-section');
 const historyList = document.getElementById('history-list');
 const clearHistoryBtn = document.getElementById('clear-history-btn');
+
+const clicksList = document.getElementById('clicks-list');
+const refreshClicksBtn = document.getElementById('refresh-clicks-btn');
+const clearClicksBtn = document.getElementById('clear-clicks-btn');
 
 function generateRandomAlias(length = 6) {
   const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
@@ -32,16 +34,8 @@ function sanitizeAlias(value) {
   return value.trim().replace(/[^a-zA-Z0-9-_.]/g, '-').replace(/-+/g, '-');
 }
 
-function getActiveDomain() {
-  if (domainSelect.value === 'custom') {
-    const custom = customDomainInput.value.trim().replace(/^https?:\/\//, '').replace(/\/+$/, '');
-    return custom || window.location.host || 'yourdomain.com';
-  }
-  return window.location.host || domainSelect.value;
-}
-
 function updateLivePreview() {
-  const origin = window.location.origin !== 'null' ? window.location.origin : `https://${getActiveDomain()}`;
+  const origin = window.location.origin !== 'null' ? window.location.origin : 'http://localhost:3000';
   const rawAlias = customAliasInput.value.trim();
   const alias = rawAlias ? sanitizeAlias(rawAlias) : 'my-custom-link';
 
@@ -126,15 +120,6 @@ clearUrlBtn.addEventListener('click', () => {
   originalUrlInput.focus();
 });
 
-domainSelect.addEventListener('change', () => {
-  customDomainInput.hidden = domainSelect.value !== 'custom';
-  if (!customDomainInput.hidden) {
-    customDomainInput.focus();
-  }
-  updateLivePreview();
-});
-
-customDomainInput.addEventListener('input', updateLivePreview);
 customAliasInput.addEventListener('input', updateLivePreview);
 
 randomAliasBtn.addEventListener('click', () => {
@@ -207,5 +192,48 @@ clearHistoryBtn.addEventListener('click', () => {
   renderHistory();
 });
 
+async function loadClicks() {
+  try {
+    const res = await fetch('/api/clicks');
+    if (!res.ok) return;
+    const clicks = await res.json();
+    clicksList.innerHTML = '';
+
+    if (clicks.length === 0) {
+      clicksList.innerHTML = '<li class="history-item"><span class="history-orig">No visits recorded yet.</span></li>';
+      return;
+    }
+
+    clicks.forEach((c) => {
+      const li = document.createElement('li');
+      li.className = 'history-item';
+      const time = new Date(c.timestamp).toLocaleString();
+      li.innerHTML = `
+        <div class="history-links">
+          <span class="history-short">/${c.alias}</span>
+          <div class="click-meta">
+            <span class="click-tag">IP: ${c.ip}</span>
+            <span class="click-tag">${c.device}</span>
+            <span class="click-tag">${c.os}</span>
+            <span class="click-tag">${c.browser}</span>
+          </div>
+          <span class="history-orig">${time}</span>
+        </div>
+      `;
+      clicksList.appendChild(li);
+    });
+  } catch {
+    // ignore when offline
+  }
+}
+
+refreshClicksBtn.addEventListener('click', loadClicks);
+
+clearClicksBtn.addEventListener('click', async () => {
+  await fetch('/api/clicks', { method: 'DELETE' });
+  loadClicks();
+});
+
 updateLivePreview();
 renderHistory();
+loadClicks();

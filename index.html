@@ -43,42 +43,23 @@
           <span class="error-msg" id="url-error"></span>
         </div>
 
-        <div class="form-row">
-          <div class="form-group domain-group">
-            <label for="domain-select">Domain</label>
-            <select id="domain-select">
-              <option value="lnk.fg">lnk.fg</option>
-              <option value="go.link">go.link</option>
-              <option value="short.io">short.io</option>
-              <option value="custom">Custom...</option>
-            </select>
+        <div class="form-group alias-group">
+          <div class="label-row">
+            <label for="custom-alias">Custom Alias</label>
+            <button type="button" id="random-alias-btn" class="text-btn">
+              🎲 Randomize
+            </button>
+          </div>
+          <div class="alias-input-wrapper">
+            <span class="slash-prefix">/</span>
             <input
               type="text"
-              id="custom-domain-input"
-              placeholder="yourdomain.com"
-              hidden
+              id="custom-alias"
+              placeholder="my-custom-link"
               autocomplete="off"
             />
           </div>
-
-          <div class="form-group alias-group">
-            <div class="label-row">
-              <label for="custom-alias">Custom Alias</label>
-              <button type="button" id="random-alias-btn" class="text-btn">
-                🎲 Randomize
-              </button>
-            </div>
-            <div class="alias-input-wrapper">
-              <span class="slash-prefix">/</span>
-              <input
-                type="text"
-                id="custom-alias"
-                placeholder="my-custom-link"
-                autocomplete="off"
-              />
-            </div>
-            <span class="hint">Letters, numbers, hyphens, and underscores only.</span>
-          </div>
+          <span class="hint">Letters, numbers, hyphens, underscores, and dots.</span>
         </div>
 
         <div class="live-preview">
@@ -115,6 +96,17 @@
         </button>
       </div>
       <ul class="history-list" id="history-list"></ul>
+    </section>
+
+    <section class="history-section" id="clicks-section">
+      <div class="history-header">
+        <h2>Visitor Logs</h2>
+        <div class="header-actions">
+          <button type="button" id="refresh-clicks-btn" class="text-btn">Refresh</button>
+          <button type="button" id="clear-clicks-btn" class="text-btn danger">Clear</button>
+        </div>
+      </div>
+      <ul class="history-list" id="clicks-list"></ul>
     </section>
   </main>
 
