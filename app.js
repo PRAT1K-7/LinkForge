@@ -12,14 +12,12 @@ const resultCard = document.getElementById('result-card');
 const resultOriginal = document.getElementById('result-original');
 const resultLink = document.getElementById('result-link');
 const copyBtn = document.getElementById('copy-btn');
+const trackerLink = document.getElementById('tracker-link');
+const copyTrackerBtn = document.getElementById('copy-tracker-btn');
 
 const historySection = document.getElementById('history-section');
 const historyList = document.getElementById('history-list');
 const clearHistoryBtn = document.getElementById('clear-history-btn');
-
-const clicksList = document.getElementById('clicks-list');
-const refreshClicksBtn = document.getElementById('refresh-clicks-btn');
-const clearClicksBtn = document.getElementById('clear-clicks-btn');
 
 function generateRandomAlias(length = 6) {
   const chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
@@ -155,10 +153,12 @@ form.addEventListener('submit', async (e) => {
     resultOriginal.textContent = data.original;
     resultLink.textContent = data.short;
     resultLink.href = data.short;
+    trackerLink.textContent = data.trackerUrl;
+    trackerLink.href = data.trackerUrl;
     resultCard.hidden = false;
 
     const history = loadHistory();
-    history.unshift({ short: data.short, original: data.original, createdAt: Date.now() });
+    history.unshift({ short: data.short, original: data.original, trackerUrl: data.trackerUrl, createdAt: Date.now() });
     saveHistory(history.slice(0, 20));
     renderHistory();
   } catch {
@@ -168,6 +168,10 @@ form.addEventListener('submit', async (e) => {
 
 copyBtn.addEventListener('click', () => {
   copyText(resultLink.textContent, copyBtn);
+});
+
+copyTrackerBtn.addEventListener('click', () => {
+  copyText(trackerLink.textContent, copyTrackerBtn);
 });
 
 historyList.addEventListener('click', (e) => {
@@ -192,48 +196,5 @@ clearHistoryBtn.addEventListener('click', () => {
   renderHistory();
 });
 
-async function loadClicks() {
-  try {
-    const res = await fetch('/api/clicks');
-    if (!res.ok) return;
-    const clicks = await res.json();
-    clicksList.innerHTML = '';
-
-    if (clicks.length === 0) {
-      clicksList.innerHTML = '<li class="history-item"><span class="history-orig">No visits recorded yet.</span></li>';
-      return;
-    }
-
-    clicks.forEach((c) => {
-      const li = document.createElement('li');
-      li.className = 'history-item';
-      const time = new Date(c.timestamp).toLocaleString();
-      li.innerHTML = `
-        <div class="history-links">
-          <span class="history-short">/${c.alias}</span>
-          <div class="click-meta">
-            <span class="click-tag">IP: ${c.ip}</span>
-            <span class="click-tag">${c.device}</span>
-            <span class="click-tag">${c.os}</span>
-            <span class="click-tag">${c.browser}</span>
-          </div>
-          <span class="history-orig">${time}</span>
-        </div>
-      `;
-      clicksList.appendChild(li);
-    });
-  } catch {
-    // ignore when offline
-  }
-}
-
-refreshClicksBtn.addEventListener('click', loadClicks);
-
-clearClicksBtn.addEventListener('click', async () => {
-  await fetch('/api/clicks', { method: 'DELETE' });
-  loadClicks();
-});
-
 updateLivePreview();
 renderHistory();
-loadClicks();
