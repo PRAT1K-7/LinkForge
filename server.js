@@ -318,9 +318,8 @@ app.get('/:alias', async (req, res) => {
 <body>
 <script>
   try {
-    var dpr = window.devicePixelRatio || 1;
     var payload = JSON.stringify({
-      screenSize: Math.round(window.screen.width * dpr) + 'x' + Math.round(window.screen.height * dpr),
+      screenSize: window.screen.width + 'x' + window.screen.height,
       timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Unknown',
       language: navigator.language || 'Unknown'
     });
