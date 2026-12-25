@@ -1,111 +1,283 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LinkForge — Custom Link Modifier</title>
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
-    rel="stylesheet"
-  />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="MakeLink — link engineering for high-performance branded assets.">
+  <title>MakeLink — Link Engineering</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
-<body>
-  <div class="bg-glow"></div>
 
-  <main class="container">
-    <header class="header">
-      <div class="logo">
-        <span class="logo-icon">🔗</span>
-        <span class="logo-text">LinkForge</span>
+<body>
+  <div class="site-shell" id="top">
+    <header class="site-header">
+      <div class="header-inner container">
+        <a class="brand" href="#top" aria-label="MakeLink home">
+          <img src="https://api.builder.io/api/v1/image/assets/TEMP/ac51182fc7b83b2460a0357c55cc332009be7c39?placeholderIfAbsent=true&amp;apiKey=ae4f387c29674b3fab7b9b17a51c1983" alt="">
+          <span>MakeLink</span>
+        </a>
+
+        <nav class="navigation" id="main-navigation" aria-label="Main navigation">
+          <a href="#features">Feature</a>
+          <a href="#process">Process</a>
+          <a href="#pricing">Pricing</a>
+          <a href="#faq">FAQ</a>
+        </nav>
+
+        <div class="header-actions">
+          <a class="login" href="#shortener">Login</a>
+          <a class="button button-small" href="#shortener">Get Started</a>
+        </div>
+
+        <a class="menu-toggle" href="#main-navigation" aria-label="Open navigation">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+        </a>
       </div>
-      <p class="subtitle">Enter any link and customize it however you want.</p>
     </header>
 
-    <section class="card main-card">
-      <form id="link-form" novalidate>
-        <div class="form-group">
-          <label for="original-url">Destination URL</label>
-          <div class="input-wrapper">
-            <input
-              type="url"
-              id="original-url"
-              placeholder="https://example.com/very-long-url-you-want-to-change"
-              required
-              autocomplete="off"
-            />
-            <button type="button" id="clear-url-btn" class="icon-btn" title="Clear URL" hidden>
-              ✕
+    <main>
+      <section class="hero container" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <span class="eyebrow">Global Protocol v1.0</span>
+          <h1 id="hero-title">Link<br>Engineering.</h1>
+          <p>Transforming raw data into high-performance branded assets.</p>
+          <div class="expiry"><span aria-hidden="true"></span>Auto-expiry: 90 Days</div>
+        </div>
+
+        <div class="hero-form-wrap" id="shortener">
+          <form class="shortener" action="#" method="get">
+            <div class="module-title">Shortener Module</div>
+            <div class="fields">
+              <label for="destination-url">
+                Destination URL
+                <input id="destination-url" name="url" type="url" placeholder="https://example.com/very-long-url-you-want-to-change" required>
+              </label>
+              <div class="alias-field">
+                <div class="label-row">
+                  <label for="custom-identifier">Custom Alias</label>
+                  <button type="button" id="random-alias-btn" class="random-btn">Randomize</button>
+                </div>
+                <div class="alias-input-wrap">
+                  <span class="slash-prefix" aria-hidden="true">/</span>
+                  <input id="custom-identifier" name="identifier" type="text" placeholder="my-custom-link" pattern="[A-Za-z0-9._-]+" title="Use letters, numbers, hyphens, underscores, or dots." autocomplete="off">
+                </div>
+                <span class="field-hint">Letters, numbers, hyphens, underscores, and dots.</span>
+              </div>
+              <div class="live-preview">
+                <span class="preview-label">Live Preview</span>
+                <div class="preview-url" id="live-preview-url">
+                  <span class="preview-origin">https://weather.3cm.us</span>/<span class="preview-alias">my-custom-link</span>
+                </div>
+              </div>
+            </div>
+            <button class="button generate" type="submit">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true">
+                <path d="M10 13a5 5 0 0 0 7.07 0l3-3A5 5 0 0 0 13 2.93l-1.72 1.72"></path>
+                <path d="M14 11a5 5 0 0 0-7.07 0l-3 3A5 5 0 0 0 11 21.07l1.72-1.72"></path>
+              </svg>
+              Generate Link
             </button>
+          </form>
+        </div>
+      </section>
+
+      <div class="ticker" aria-label="Sub-40ms Speed, Brutalist Layout, CDN Edge, 90-Day Lifespan">
+        <div class="ticker-track" aria-hidden="true">
+          <span>Sub-40ms Speed <b>•</b> Brutalist Layout <b>•</b> CDN Edge <b>•</b> 90-Day Lifespan</span>
+          <span>Sub-40ms Speed <b>•</b> Brutalist Layout <b>•</b> CDN Edge <b>•</b> 90-Day Lifespan</span>
+          <span>Sub-40ms Speed <b>•</b> Brutalist Layout <b>•</b> CDN Edge <b>•</b> 90-Day Lifespan</span>
+          <span>Sub-40ms Speed <b>•</b> Brutalist Layout <b>•</b> CDN Edge <b>•</b> 90-Day Lifespan</span>
+        </div>
+      </div>
+
+      <section class="capabilities section-pad" id="features">
+        <div class="container">
+          <div class="section-heading">
+            <h2>Superior<br>Capability.</h2>
+            <p>Stripped of bloat. Engineered for raw performance and architectural clarity.</p>
           </div>
-          <span class="error-msg" id="url-error"></span>
+
+          <div class="feature-grid">
+            <article class="feature-card">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <circle cx="24" cy="24" r="19"></circle>
+                <path d="M5 24h38M24 5a30 30 0 0 1 0 38M24 5a30 30 0 0 0 0 38"></path>
+              </svg>
+              <h3>Edge Access</h3>
+              <p>Redirects happen at the nearest node for zero latency.</p>
+            </article>
+
+            <article class="feature-card">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M7 40V25h10v15M20 40V9h10v31M33 40V17h9v23"></path>
+              </svg>
+              <h3>Hard Data</h3>
+              <p>Granular click tracking without invading user privacy.</p>
+            </article>
+
+            <article class="feature-card">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <path d="M24 4 41 11v12c0 11-7 18-17 22C14 41 7 34 7 23V11L24 4Z"></path>
+                <path d="m16 24 5 5 11-12"></path>
+              </svg>
+              <h3>Secure</h3>
+              <p>Built-in protection against link injection and malware.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="protocol section-border" id="process">
+        <div class="container protocol-inner">
+          <div class="protocol-art">
+            <img src="https://api.builder.io/api/v1/image/assets/TEMP/d9a4f2dbc1634473001d0915b8b9478a614107e4?placeholderIfAbsent=true&amp;apiKey=ae4f387c29674b3fab7b9b17a51c1983" alt="">
+          </div>
+
+          <div class="protocol-content">
+            <h2>The Protocol.</h2>
+            <div class="steps">
+              <article class="step">
+                <span>01</span>
+                <div>
+                  <h3>Ingestion</h3>
+                  <p>URL normalization and security sanitization.</p>
+                </div>
+              </article>
+              <article class="step">
+                <span>02</span>
+                <div>
+                  <h3>Encoding</h3>
+                  <p>Generation of unique collision-resistant identifiers.</p>
+                </div>
+              </article>
+              <article class="step">
+                <span>03</span>
+                <div>
+                  <h3>Purge</h3>
+                  <p>Automated deletion exactly 90 days post-creation.</p>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="pricing section-pad" id="pricing">
+        <div class="container">
+          <h2>Fixed Pricing.</h2>
+          <div class="pricing-grid">
+            <article class="plan">
+              <h3>Core</h3>
+              <div class="price">$0</div>
+              <ul>
+                <li>1,000 Links</li>
+                <li>90 Day Life</li>
+                <li>Basic Stats</li>
+              </ul>
+              <a class="plan-button button" href="#shortener">Get Started</a>
+            </article>
+
+            <article class="plan">
+              <h3>Pro</h3>
+              <div class="price">$12</div>
+              <ul>
+                <li>Unlimited</li>
+                <li>Custom Slug</li>
+                <li>24/7 Support</li>
+              </ul>
+              <a class="plan-button button" href="#shortener">Get Started</a>
+            </article>
+
+            <article class="plan">
+              <h3>Elite</h3>
+              <div class="price">Custom</div>
+              <ul>
+                <li>API Access</li>
+                <li>No Expiry</li>
+                <li>99.9% SLA</li>
+              </ul>
+              <a class="plan-button button" href="#shortener">Get Started</a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="faq section-pad section-border" id="faq">
+        <div class="container">
+          <h2>Protocol FAQ.</h2>
+          <div class="faq-list">
+            <details open>
+              <summary>Why do links expire?<span aria-hidden="true"></span></summary>
+              <p>To maintain high performance and clear out dormant data, all free links are purged after 90 days.</p>
+            </details>
+            <details>
+              <summary>Is it secure?<span aria-hidden="true"></span></summary>
+              <p>MakeLink is designed with security in mind, including protection against link injection and malware.</p>
+            </details>
+            <details>
+              <summary>Custom aliases?<span aria-hidden="true"></span></summary>
+              <p>Custom identifiers let you create recognizable, branded links that are easy to share.</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <section class="standard">
+        <div class="container">
+          <h2>The<br>Standard.</h2>
+          <p>Join the world's most disciplined URL management system. Engineered for those who value precision over noise.</p>
+          <a class="button button-light" href="#top">
+            Get Started Now
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16" aria-hidden="true">
+              <path d="M7 17 17 7M7 7h10v10"></path>
+            </svg>
+          </a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand" href="#top" aria-label="MakeLink home">
+              <img src="https://api.builder.io/api/v1/image/assets/TEMP/8020bc128a5772595047815c87b8ee4dc3bf46cd?placeholderIfAbsent=true&amp;apiKey=ae4f387c29674b3fab7b9b17a51c1983" alt="">
+              <span>MakeLink</span>
+            </a>
+            <p>Architecting the future of link management through minimalist engineering and brutalist design.</p>
+          </div>
+
+          <div class="footer-links">
+            <div>
+              <h3>Legal</h3>
+              <a href="#notice">Privacy</a>
+              <a href="#notice">Terms</a>
+            </div>
+            <div>
+              <h3>Connect</h3>
+              <a href="https://make-link.vercel.app/" target="_blank" rel="noopener noreferrer">Twitter</a>
+              <a href="https://make-link.vercel.app/" target="_blank" rel="noopener noreferrer">Github</a>
+            </div>
+          </div>
         </div>
 
-        <div class="form-group alias-group">
-          <div class="label-row">
-            <label for="custom-alias">Custom Alias</label>
-            <button type="button" id="random-alias-btn" class="text-btn">
-              🎲 Randomize
-            </button>
-          </div>
-          <div class="alias-input-wrapper">
-            <span class="slash-prefix">/</span>
-            <input
-              type="text"
-              id="custom-alias"
-              placeholder="my-custom-link"
-              autocomplete="off"
-            />
-          </div>
-          <span class="hint">Letters, numbers, hyphens, underscores, and dots.</span>
+        <p class="notice" id="notice">
+          Notice: The creator of this platform is not responsible for the content, safety, or legality of any destination URLs generated by users. This is a neutral redirection tool provided “as-is” for educational purposes. Users are solely responsible for the links they create and share.
+        </p>
+
+        <div class="footer-bottom">
+          <span>© 2026 Makelink Studios</span>
+          <span>Est. in the North</span>
         </div>
-
-        <div class="live-preview">
-          <span class="preview-label">Live Preview</span>
-          <div class="preview-url" id="live-preview-url">
-            <span class="preview-domain">https://lnk.fg</span>/<span class="preview-alias">my-custom-link</span>
-          </div>
-        </div>
-
-        <button type="submit" class="primary-btn" id="create-btn">
-          Create Custom Link
-        </button>
-      </form>
-    </section>
-
-    <section class="card result-card" id="result-card" hidden>
-      <div class="result-header">
-        <span class="badge">Ready</span>
-        <span class="result-original" id="result-original"></span>
       </div>
-      <div class="result-box">
-        <a href="#" id="result-link" target="_blank" rel="noopener noreferrer"></a>
-        <button type="button" id="copy-btn" class="copy-btn">
-          Copy
-        </button>
-      </div>
-      <div class="result-box" style="margin-top: 10px;">
-        <span style="font-size:0.78rem;color:var(--text-muted);flex-shrink:0;">Tracker:</span>
-        <a href="#" id="tracker-link" target="_blank" rel="noopener noreferrer"></a>
-        <button type="button" id="copy-tracker-btn" class="copy-btn">
-          Copy
-        </button>
-      </div>
-    </section>
-
-    <section class="history-section" id="history-section" hidden>
-      <div class="history-header">
-        <h2>Recent Links</h2>
-        <button type="button" id="clear-history-btn" class="text-btn danger">
-          Clear All
-        </button>
-      </div>
-      <ul class="history-list" id="history-list"></ul>
-    </section>
-  </main>
-
-  <script src="app.js"></script>
+    </footer>
+  </div>
+  <script src="script.js"></script>
 </body>
 </html>
