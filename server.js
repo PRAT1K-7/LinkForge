@@ -70,21 +70,6 @@ function parseUserAgent(ua = '') {
   return { device, os, browser };
 }
 
-async function lookupIpInfo(ip) {
-  try {
-    const res = await fetch(`http://ip-api.com/json/${encodeURIComponent(ip)}?fields=isp,city,regionName,country`);
-    if (!res.ok) return { isp: 'Unknown', area: 'Unknown' };
-    const data = await res.json();
-    const parts = [data.city, data.regionName, data.country].filter(Boolean);
-    return {
-      isp: data.isp || 'Unknown',
-      area: parts.length ? parts.join(', ') : 'Unknown'
-    };
-  } catch {
-    return { isp: 'Unknown', area: 'Unknown' };
-  }
-}
-
 function generateTrackerCode(length = 10) {
   const chars = 'abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
   let code = '';
@@ -159,14 +144,29 @@ app.get('/track/:code', (req, res) => {
   const match = Object.entries(links).find(([, data]) => data.trackerCode === req.params.code);
 
   if (!match) {
-    return res.status(404).send('<h1>404 - Tracker not found</h1><p><a href="/">Go back to LinkForge</a></p>');
+    return res.status(404).send(`<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Tracker Not Found — MakeLink</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <main class="container" style="padding-block: 100px; text-align: center;">
+    <h1 style="font-size: 48px;">404</h1>
+    <p style="margin-top: 16px; color: #a0a0a0;">Tracker code not found.</p>
+    <a href="/" class="button button-small" style="margin-top: 32px;">Back to MakeLink</a>
+  </main>
+</body>
+</html>`);
   }
 
   const [alias, linkData] = match;
   const clicks = readClicks().filter((c) => c.alias === alias);
 
   const rowsHtml = clicks.length === 0
-    ? '<p class="empty">No visits recorded yet.</p>'
+    ? '<div class="track-empty">No visits recorded yet.</div>'
     : clicks.map((c) => {
         const time = new Date(c.timestamp).toLocaleString('en-US', {
           year: '2-digit',
@@ -177,40 +177,85 @@ app.get('/track/:code', (req, res) => {
           second: '2-digit'
         });
         return `
-          <div class="card">
-            <table class="click-table">
-              <tr><th>date</th><td>${time}</td></tr>
-              <tr><th>ip</th><td>${c.ip || 'Unknown'}</td></tr>
-              <tr><th>rough area</th><td>${c.area || 'Unknown'}</td></tr>
-              <tr><th>device type</th><td>${c.device || 'Unknown'}</td></tr>
-              <tr><th>operating system</th><td>${c.os || c.platform || 'Unknown'}</td></tr>
-              <tr><th>browser version</th><td>${c.browser || 'Unknown'}</td></tr>
-              <tr><th>screen size</th><td>${c.screenSize || 'Unknown'}</td></tr>
-              <tr><th>time zone</th><td>${c.timezone || 'Unknown'}</td></tr>
-              <tr><th>language</th><td>${c.language || 'Unknown'}</td></tr>
-              <tr><th>isp</th><td>${c.isp || 'Unknown'}</td></tr>
-              <tr><th>useragent</th><td class="ua-cell">${c.useragent || 'Unknown'}</td></tr>
-            </table>
-          </div>
+          <article class="track-card">
+            <div class="track-card-head">
+              <span class="track-date">${time}</span>
+              <span class="track-badge">${c.device || 'Desktop'}</span>
+            </div>
+            <dl class="track-grid">
+              <div><dt>Operating System</dt><dd>${c.os || c.platform || 'Unknown'}</dd></div>
+              <div><dt>Browser</dt><dd>${c.browser || 'Unknown'}</dd></div>
+              <div><dt>Screen Size</dt><dd>${c.screenSize || 'Unknown'}</dd></div>
+              <div><dt>Time Zone</dt><dd>${c.timezone || 'Unknown'}</dd></div>
+              <div><dt>Language</dt><dd>${c.language || 'Unknown'}</dd></div>
+            </dl>
+          </article>
         `;
       }).join('');
 
-  res.send(`<!DOCTYPE html>
+  res.send(`<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tracker /${alias} — LinkForge</title>
-  <link rel="stylesheet" href="/styles.css" />
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Analytics /${alias} — MakeLink</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css" />
+  <style>
+    .track-page { padding-block: 64px 100px; max-width: 920px; }
+    .track-header { border-bottom: 2px solid #fff; padding-bottom: 32px; margin-bottom: 40px; }
+    .track-header .eyebrow { margin-bottom: 16px; }
+    .track-header h1 { font-size: clamp(32px, 5vw, 56px); margin-top: 0; word-break: break-all; }
+    .track-dest { margin-top: 12px; color: #a0a0a0; font-size: 14px; font-weight: 600; word-break: break-all; }
+    .track-stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 36px; }
+    .stat-box { border: 2px solid #fff; background: #161616; padding: 20px; }
+    .stat-label { color: #a0a0a0; font-size: 10px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; }
+    .stat-value { margin-top: 8px; font-size: 28px; font-weight: 900; }
+    .track-list { display: grid; gap: 20px; }
+    .track-card { border: 2px solid #fff; background: #161616; padding: 24px; }
+    .track-card-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; margin-bottom: 18px; border-bottom: 2px solid #222; }
+    .track-date { font-size: 13px; font-weight: 700; color: #fff; }
+    .track-badge { padding: 4px 10px; background: #fff; color: #111; font-size: 10px; font-weight: 900; letter-spacing: 1px; text-transform: uppercase; }
+    .track-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin: 0; }
+    .track-grid dt { color: #a0a0a0; font-size: 10px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+    .track-grid dd { margin: 4px 0 0; font-size: 14px; font-weight: 600; color: #fff; word-break: break-word; }
+    .track-empty { border: 2px solid #fff; background: #161616; padding: 40px; text-align: center; color: #a0a0a0; font-size: 14px; font-weight: 600; }
+    .track-actions { margin-top: 40px; display: flex; gap: 16px; flex-wrap: wrap; }
+  </style>
 </head>
 <body>
-  <main class="container">
-    <header class="header">
-      <div class="logo"><span>🔗</span><span>LinkForge Tracker</span></div>
-      <p class="subtitle">Tracking <strong style="color:var(--accent)">/${alias}</strong> → ${linkData.original}</p>
-    </header>
-    ${rowsHtml}
-    <a href="/" class="primary-btn" style="text-decoration:none;display:block;">← Back to LinkForge</a>
+  <header class="site-header">
+    <div class="header-inner container">
+      <a class="brand" href="/"><span>MakeLink</span></a>
+      <div class="header-actions">
+        <a class="button button-small" href="/">Back to Home</a>
+      </div>
+    </div>
+  </header>
+  <main class="container track-page">
+    <div class="track-header">
+      <span class="eyebrow">Link Analytics</span>
+      <h1>/${alias}</h1>
+      <p class="track-dest">→ ${linkData.original}</p>
+    </div>
+    <section class="track-stats">
+      <div class="stat-box">
+        <div class="stat-label">Total Clicks</div>
+        <div class="stat-value">${clicks.length}</div>
+      </div>
+      <div class="stat-box">
+        <div class="stat-label">Tracker Code</div>
+        <div class="stat-value" style="font-size: 20px; word-break: break-all;">${req.params.code}</div>
+      </div>
+    </section>
+    <section class="track-list">
+      ${rowsHtml}
+    </section>
+    <div class="track-actions">
+      <a href="/" class="button button-small">← Back to MakeLink</a>
+    </div>
   </main>
 </body>
 </html>`);
@@ -242,29 +287,22 @@ app.get('/:alias', async (req, res) => {
   const entry = links[req.params.alias];
 
   if (!entry) {
-    return res.status(404).send('<h1>404 - Short link not found</h1><p><a href="/">Go back to LinkForge</a></p>');
+    return res.status(404).send('<h1>404 - Short link not found</h1><p><a href="/">Go back to MakeLink</a></p>');
   }
 
-  const forwarded = req.headers['x-forwarded-for'];
-  const ip = (typeof forwarded === 'string' ? forwarded.split(',')[0].trim() : req.ip) || 'Unknown';
   const useragent = req.headers['user-agent'] || 'Unknown';
   const { device, os, browser } = parseUserAgent(useragent);
-  const { isp, area } = await lookupIpInfo(ip);
 
   const clickId = generateTrackerCode(12);
   const clicks = readClicks();
   clicks.unshift({
     id: clickId,
     alias: req.params.alias,
-    ip,
-    area,
     device,
     os,
     browser,
-    isp,
-    useragent,
-    screenSize: 'Pending...',
-    timezone: 'Pending...',
+    screenSize: 'Unknown',
+    timezone: 'Unknown',
     language: req.headers['accept-language'] ? req.headers['accept-language'].split(',')[0] : 'Unknown',
     timestamp: Date.now()
   });
