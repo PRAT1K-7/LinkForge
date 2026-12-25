@@ -168,14 +168,16 @@ app.get('/track/:code', (req, res) => {
   const rowsHtml = clicks.length === 0
     ? '<div class="track-empty">No visits recorded yet.</div>'
     : clicks.map((c) => {
-        const time = new Date(c.timestamp).toLocaleString('en-US', {
+        const time = new Date(c.timestamp).toLocaleString('en-IN', {
+          timeZone: 'Asia/Kolkata',
           year: '2-digit',
           month: 'numeric',
           day: 'numeric',
           hour: 'numeric',
           minute: '2-digit',
-          second: '2-digit'
-        });
+          second: '2-digit',
+          hour12: true
+        }) + ' IST';
         return `
           <article class="track-card">
             <div class="track-card-head">
@@ -230,6 +232,7 @@ app.get('/track/:code', (req, res) => {
     <div class="header-inner container">
       <a class="brand" href="/"><span>MakeLink</span></a>
       <div class="header-actions">
+        <button type="button" class="button button-small" onclick="window.location.reload()">Refresh</button>
         <a class="button button-small" href="/">Back to Home</a>
       </div>
     </div>
