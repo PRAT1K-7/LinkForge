@@ -149,14 +149,14 @@ app.get('/track/:code', (req, res) => {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Tracker Not Found — MakeLink</title>
+  <title>Tracker Not Found — LinkForge</title>
   <link rel="stylesheet" href="/style.css" />
 </head>
 <body>
   <main class="container" style="padding-block: 100px; text-align: center;">
     <h1 style="font-size: 48px;">404</h1>
     <p style="margin-top: 16px; color: #a0a0a0;">Tracker code not found.</p>
-    <a href="/" class="button button-small" style="margin-top: 32px;">Back to MakeLink</a>
+    <a href="/" class="button button-small" style="margin-top: 32px;">Back to LinkForge</a>
   </main>
 </body>
 </html>`);
@@ -200,7 +200,7 @@ app.get('/track/:code', (req, res) => {
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Analytics /${alias} — MakeLink</title>
+  <title>Analytics /${alias} — LinkForge</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
@@ -230,7 +230,7 @@ app.get('/track/:code', (req, res) => {
 <body>
   <header class="site-header">
     <div class="header-inner container">
-      <a class="brand" href="/"><span>MakeLink</span></a>
+      <a class="brand" href="/"><span>LinkForge</span></a>
       <div class="header-actions">
         <button type="button" class="button button-small" onclick="window.location.reload()">Refresh</button>
         <a class="button button-small" href="/">Back to Home</a>
@@ -257,7 +257,7 @@ app.get('/track/:code', (req, res) => {
       ${rowsHtml}
     </section>
     <div class="track-actions">
-      <a href="/" class="button button-small">← Back to MakeLink</a>
+      <a href="/" class="button button-small">← Back to LinkForge</a>
     </div>
   </main>
 </body>
@@ -290,7 +290,7 @@ app.get('/:alias', async (req, res) => {
   const entry = links[req.params.alias];
 
   if (!entry) {
-    return res.status(404).send('<h1>404 - Short link not found</h1><p><a href="/">Go back to MakeLink</a></p>');
+    return res.status(404).send('<h1>404 - Short link not found</h1><p><a href="/">Go back to LinkForge</a></p>');
   }
 
   const useragent = req.headers['user-agent'] || 'Unknown';
