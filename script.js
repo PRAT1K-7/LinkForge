@@ -19,7 +19,7 @@ function sanitizeAlias(value) {
 
 function updateLivePreview() {
   if (!livePreviewUrl) return;
-  const origin = window.location.origin !== 'null' ? window.location.origin : 'https://weather.3cm.us';
+  const origin = 'https://weather.3cm.us';
   const raw = aliasInput.value.trim();
   const alias = raw ? sanitizeAlias(raw) : 'my-custom-link';
   livePreviewUrl.innerHTML = `<span class="preview-origin">${origin}</span>/<span class="preview-alias">${alias}</span>`;

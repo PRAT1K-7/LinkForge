@@ -128,7 +128,7 @@ app.post('/api/links', (req, res) => {
   };
   writeLinks(links);
 
-  const baseUrl = `${req.protocol}://${req.get('host')}`;
+  const baseUrl = (process.env.PUBLIC_BASE_URL || 'https://weather.3cm.us').replace(/\/+$/, '');
   res.json({
     alias: cleanAlias,
     original,
