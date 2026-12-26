@@ -280,6 +280,7 @@ app.post('/api/track/:id', (req, res) => {
     click.screenSize = req.body.screenSize || 'Unknown';
     click.timezone = req.body.timezone || 'Unknown';
     click.language = req.body.language || 'Unknown';
+    if (req.body.os) click.os = req.body.os;
     writeClicks(clicks);
   }
   res.json({ ok: true });
@@ -317,15 +318,47 @@ app.get('/:alias', async (req, res) => {
 <head><meta charset="utf-8"><title>Redirecting...</title></head>
 <body>
 <script>
-  try {
-    var payload = JSON.stringify({
-      screenSize: window.screen.width + 'x' + window.screen.height,
-      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Unknown',
-      language: navigator.language || 'Unknown'
-    });
-    navigator.sendBeacon('/api/track/${clickId}', new Blob([payload], { type: 'application/json' }));
-  } catch (e) {}
-  window.location.replace(${target});
+  (function () {
+    var redirected = false;
+    function go() {
+      if (redirected) return;
+      redirected = true;
+      window.location.replace(${target});
+    }
+    function send(osValue) {
+      try {
+        var data = {
+          screenSize: window.screen.width + 'x' + window.screen.height,
+          timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || 'Unknown',
+          language: navigator.language || 'Unknown'
+        };
+        if (osValue) data.os = osValue;
+        navigator.sendBeacon('/api/track/${clickId}', new Blob([JSON.stringify(data)], { type: 'application/json' }));
+      } catch (e) {}
+      go();
+    }
+    if (navigator.userAgentData && navigator.userAgentData.getHighEntropyValues) {
+      var timer = setTimeout(function () { send(); }, 150);
+      navigator.userAgentData.getHighEntropyValues(['platform', 'platformVersion'])
+        .then(function (ua) {
+          clearTimeout(timer);
+          var osName = '';
+          if (ua.platform === 'Windows' && ua.platformVersion) {
+            var major = parseInt(ua.platformVersion.split('.')[0], 10);
+            osName = major >= 13 ? 'Windows 11' : major > 0 ? 'Windows 10' : 'Windows';
+          } else if (ua.platform && ua.platformVersion) {
+            osName = ua.platform + ' ' + ua.platformVersion.split('.')[0];
+          }
+          send(osName);
+        })
+        .catch(function () {
+          clearTimeout(timer);
+          send();
+        });
+    } else {
+      send();
+    }
+  })();
 </script>
 <noscript><meta http-equiv="refresh" content="0;url=${entry.original}"></noscript>
 </body>
